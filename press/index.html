@@ -1,11 +1,12 @@
 ---
 title: Press Kit
-description: Press kit for Karello Studio and Three Pebbles, with fact sheet, descriptions, screenshots, logos and a trailer.
+css: /assets/categrove.css
+description: Press kit for Karello Studio, Three Pebbles and Categrove, with fact sheets, descriptions, screenshots, logos and a trailer.
 main_class: game
 ---
 <section class="tp-section">
   <h1 class="press-title">Press kit</h1>
-  <p>Facts, words and artwork for writing about Three Pebbles. You're welcome to use anything here in coverage of the game.</p>
+  <p>Facts, words and artwork for writing about Three Pebbles and Categrove. You're welcome to use anything here in coverage of the games.</p>
   <p class="press-actions">
     <a class="press-button" href="/assets/press/three-pebbles-press-kit.zip" download>Download everything (ZIP, 24 MB)</a>
     <a href="https://youtu.be/RbCOsy_Vqhs">Watch the trailer</a>
@@ -58,3 +59,61 @@ main_class: game
   {% endfor %}
   </div>
 </section>
+
+<div class="cg">
+<section class="tp-section" id="categrove">
+  <h2>Categrove</h2>
+  <p>Facts, words and artwork for writing about Categrove.</p>
+  <p class="press-actions">
+    <a class="press-button" href="/assets/press/categrove-press-kit.zip" download>Download everything (ZIP, 12 MB)</a>
+    <a href="mailto:support@karellostudio.com?subject=Categrove%20press">Contact</a>
+  </p>
+  <img class="press-feature" src="/assets/categrove/feature-graphic.png" alt="Categrove: One letter, every category." width="1024" height="500">
+</section>
+
+<section class="tp-section">
+  <h2>Fact sheet</h2>
+  <dl class="press-facts">
+    <dt>Game</dt><dd>Categrove</dd>
+    <dt>Developer</dt><dd>Karello Studio, an independent studio run by one developer</dd>
+    <dt>Genre</dt><dd>Party word game</dd>
+    <dt>Platforms</dt><dd>iOS and Android, phones and tablets</dd>
+    <dt>Release</dt><dd>Coming soon to the App Store and Google Play</dd>
+    <dt>Price</dt><dd>Free to play, with optional one-time purchases. No subscription.</dd>
+    <dt>Players</dt><dd>1 against the computer, or 2 to 8 in the same room, each on their own phone, over local Wi-Fi, or over Bluetooth for a host and up to 3 guests</dd>
+    <dt>Internet</dt><dd>Not needed to play. No account.</dd>
+    <dt>Languages</dt><dd>Words in 7 languages; menus in English</dd>
+    <dt>Website</dt><dd><a href="/categrove/">karellostudio.com/categrove</a></dd>
+    <dt>Contact</dt><dd><a href="mailto:support@karellostudio.com">support@karellostudio.com</a></dd>
+  </dl>
+</section>
+
+<section class="tp-section">
+  <h2>Descriptions</h2>
+  <div class="press-copy">
+    <h3>One line</h3>
+    <p>Categrove is a party word game for groups that needs no internet and no account.</p>
+    <h3>Short</h3>
+    <p>One letter, a few categories, friends in the same room. The word nobody else thought of scores the most. No internet or account needed.</p>
+    <h3>Long</h3>
+    <p>One letter. A handful of categories. Friends in the same room. Who finds the word nobody else thought of?</p>
+    <p>Categrove is a party word game for groups that needs no internet and no account. Everyone gets the same letter and races to fill the categories: a city, an animal, a fruit, a color, all starting with that letter. When the round ends, the answers come out side by side, and the words only you found score the most.</p>
+    <p>Host a room on one phone and friends join from theirs: 2 to 8 players. Rooms work over local Wi-Fi, or over Bluetooth for a host and up to 3 friends, with no internet connection needed. No account, no sign-up, no codes to type: friends tap the host's room in the list of rooms nearby. The host's word packs play for everyone in the room. No friends around? Play against the computer on Easy, Medium or Hard.</p>
+    <p>Everyone gets the same letter. The letter is already typed on every row. Fill as many categories as you can before the clock runs out. Filled every category? End the round early, and everyone else gets 5 seconds. Unique answers score more: +4 if you are the only one with a valid answer in that category, +2 if your answer is valid and nobody else gave it, +1 if someone else gave it too. Answers are checked against a word list. A word the list doesn't know can be challenged, and the host makes the call. Play 1 to 10 rounds, with 4 to 8 categories a game.</p>
+    <p>Play with words in English, German, French, Spanish, Italian, Dutch or Portuguese. Pick the word language for each game; the menus are in English. In a room, the host's word language is the game's.</p>
+    <p>Included in every word language: Name, City, Country, Sport, Animal, Plant, Fruit and Color. Category packs are bought once and cover every word language: Wildlife (16 categories, from mammals and birds to dog breeds and dinosaurs) and Food (11 categories, from cheese and desserts to spices and soups). The Whole grove: every pack, in every language, now and later. Bought once, yours for good. No subscription and no currency.</p>
+    <p>Your Word Shelf keeps the words you found, letter by letter, in each language. Earn themes and seals by playing. Charlie the cat keeps you company.</p>
+    <p>Categrove is made by Karello Studio, a small independent studio. A word game for game night, family evenings, road trips and anywhere friends sit together.</p>
+  </div>
+</section>
+
+<section class="tp-section">
+  <h2>Screenshots</h2>
+  <p>Full-size originals, phone and tablet, are in the ZIP.</p>
+  <div class="shots">
+  {% for s in site.data.categrove_shots %}
+    <figure><img src="/assets/categrove/{{ s.file }}" alt="{{ s.caption }}" width="440" height="956" loading="lazy"><figcaption>{{ s.caption }}</figcaption></figure>
+  {% endfor %}
+  </div>
+</section>
+</div>
