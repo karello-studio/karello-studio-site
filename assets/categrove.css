@@ -5,3 +5,10 @@
 .cg .tp-phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, .03), 0 30px 80px -20px rgba(255, 145, 0, .3); }
 main.cg .tp-phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
 .cg .tp-features .tp-card h3 { margin-top: 0; }
+.cg .tp-tiers .tp-card h3 { margin-top: 0; }
+.cg .tp-tier-top { box-shadow: 0 20px 60px -30px rgba(255, 145, 0, .5); }
+.cg .tp-check { background: rgba(255, 145, 0, .14); }
+@media (min-width: 861px) { .cg .tp-fair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Tablet shots are portrait here (Three Pebbles' are landscape). */
+.cg .shots.tablet figure { width: 330px; }
+@media (max-width: 560px) { .cg .shots.tablet figure { width: 60vw; } }

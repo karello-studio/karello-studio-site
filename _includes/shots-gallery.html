@@ -1,0 +1,32 @@
+{%- comment -%}
+  The Phone | Tablet screenshot rows. Params: phone, tablet (data lists of file, caption, optional alt),
+  dir (the images' folder, ending in /), tw and th (a tablet image's width and height).
+  Pair it with shots-viewer.html. Three Pebbles still has its own copy of this markup.
+{%- endcomment %}
+  <div class="tp-seg" role="radiogroup" aria-label="Device">
+    <input type="radio" name="device" id="seg-phone" checked><label for="seg-phone">Phone</label>
+    <input type="radio" name="device" id="seg-tablet"><label for="seg-tablet">Tablet</label>
+  </div>
+
+  <div class="shots phone">
+  {% for s in include.phone %}
+    <figure>
+      <button type="button" class="shot-open" data-i="{{ forloop.index0 }}" aria-label="View larger: {{ s.caption }}">
+        <img src="{{ include.dir }}{{ s.file }}" alt="{{ s.alt | default: s.caption }}" width="440" height="956" loading="lazy">
+      </button>
+      <figcaption>{{ s.caption }}</figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+
+  <div class="shots tablet">
+  {% assign phone_count = include.phone | size %}
+  {% for s in include.tablet %}
+    <figure>
+      <button type="button" class="shot-open" data-i="{{ forloop.index0 | plus: phone_count }}" aria-label="View larger: {{ s.caption }}">
+        <img src="{{ include.dir }}{{ s.file }}" alt="{{ s.alt | default: s.caption }}" width="{{ include.tw }}" height="{{ include.th }}" loading="lazy">
+      </button>
+      <figcaption>{{ s.caption }}</figcaption>
+    </figure>
+  {% endfor %}
+  </div>

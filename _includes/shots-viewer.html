@@ -1,0 +1,37 @@
+{%- comment -%}
+  The full-screen viewer for shots-gallery.html: one track of the phone then the tablet shots.
+  Params: phone, tablet, dir, as for the gallery.
+{%- endcomment %}
+<dialog class="viewer" aria-label="Screenshots">
+  <div class="viewer-track">
+  {% assign all_shots = include.phone | concat: include.tablet %}
+  {% for s in all_shots %}
+    <figure><img src="{{ include.dir }}{{ s.file }}" alt="{{ s.alt | default: s.caption }}" loading="lazy"><figcaption>{{ s.caption }}</figcaption></figure>
+  {% endfor %}
+  </div>
+  <button type="button" class="viewer-btn viewer-close" aria-label="Close">×</button>
+  <button type="button" class="viewer-btn viewer-prev" aria-label="Previous">‹</button>
+  <button type="button" class="viewer-btn viewer-next" aria-label="Next">›</button>
+</dialog>
+
+<script>
+  (() => {
+    const dlg = document.querySelector('.viewer');
+    const track = dlg.querySelector('.viewer-track');
+    const go = (d) => track.scrollBy({ left: d * track.clientWidth, behavior: 'smooth' });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.shot-open');
+      if (!b) return;
+      dlg.showModal();
+      track.scrollTo({ left: b.dataset.i * track.clientWidth });
+    });
+    dlg.querySelector('.viewer-prev').onclick = () => go(-1);
+    dlg.querySelector('.viewer-next').onclick = () => go(1);
+    dlg.querySelector('.viewer-close').onclick = () => dlg.close();
+    dlg.addEventListener('click', (e) => { if (e.target.closest('img, button') === null) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+  })();
+</script>
