@@ -186,7 +186,7 @@ main { flex: 1; padding-bottom: 64px; }
   .tp-lede { margin-left: auto; margin-right: auto; }
   .tp-phone { width: 260px; margin: 0 auto; }
   .tp-board-motif { right: 50%; top: auto; bottom: -40px; transform: translateX(50%); width: 520px; height: 520px; }
-  .tp-hero-meta { justify-content: center; }
+  .tp-hero-meta, .store-badges { justify-content: center; }
   .tp-fair { grid-template-columns: 1fr; }
   .tp-fair .tp-card { flex-direction: row; }
 }
@@ -265,6 +265,14 @@ main { flex: 1; padding-bottom: 64px; }
 .tp-section > p.press-actions { max-width: none; }
 .press-button { padding: 10px 18px; border-radius: 999px; background: var(--primary); color: #09090b; font-weight: 600; text-decoration: none; }
 .press-button:hover { color: #09090b; opacity: .9; }
+/* Official store badges, both shown 44 px tall. Google's PNG carries its clear space inside the image (41 of 250 px a side),
+   so a negative margin lines its visible edge up with Apple's badge without cutting that space. */
+.store-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; flex-basis: 100%; }
+.store-badges a { display: block; line-height: 0; }
+.store-badges img { display: block; margin: 0; border-radius: 0; max-width: none; } /* beats .feature-text img on the home card */
+.store-badges .badge-apple { height: 44px; width: auto; }
+.store-badges .badge-play { height: 66px; width: auto; margin: -11px; }
+.store-badges + .tp-hero-meta { margin-top: 20px; }
 .press-feature { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
 .press-facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 32px; margin: 0; }
 .press-facts dt { color: var(--muted); }
