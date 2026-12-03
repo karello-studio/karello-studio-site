@@ -1,13 +1,13 @@
 ---
 title: Privacy Policy — Categrove
-description: How Categrove handles data, including what stays on your device and what nearby players see.
+description: How Categrove handles data, including what stays on your device, how ads work, and what nearby players see.
 permalink: /categrove/privacy/
 sitemap: false
 ---
 
 # Privacy Policy for Categrove
 
-**Last Updated:** November 23, 2026
+**Last Updated:** December 2, 2026
 
 This policy covers the **Categrove** app (the "App") from **Karello Studio** ("we", "us").
 
@@ -23,19 +23,23 @@ Once a day, the App checks our server, wordsets.karellostudio.com, for new word 
 
 The App Store and Google Play handle payments under their own privacy policies ([Apple](https://www.apple.com/legal/privacy/), [Google](https://policies.google.com/privacy)). We expect them to protect your data to the same standard as this policy. We never see your payment details.
 
+## Ads
+
+Categrove shows an ad only when you choose to watch one, to borrow a locked category for your next game. The ads come from Google AdMob. Only then does Google receive technical information such as your IP address, approximate location, device identifiers and details, diagnostics and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never tap "Watch an ad", the ad service never starts. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
+
 ## Nearby play
 
 Nearby play connects devices directly using Bluetooth and your local network and, on older Android versions, the location permission. The App doesn't read your location. Nearby players, and anyone nearby or on the same network while you host, can see your display name. Players in your room also see your answers and seat style. The connection isn't encrypted.
 
 ## Your choices
 
-You can change permissions in your device settings. Uninstalling the App or clearing its data removes your game data from the device.
+You can change permissions in your device settings. You can also reset or delete your advertising ID in your device settings; Categrove does not use it. Uninstalling the App or clearing its data removes your game data from the device.
 
 Depending on where you live, you may have rights over your personal data, such as access, correction, deletion and complaining to a regulator. We hold none of it ourselves, but you're welcome to contact us.
 
 ## Children
 
-The App doesn't ask anyone's age and treats every player the same way. We don't knowingly collect personal information from children.
+The App doesn't ask anyone's age. Every player is treated the same way, and every ad is requested as for a child. We don't knowingly collect personal information from children.
 
 ## This website
 
