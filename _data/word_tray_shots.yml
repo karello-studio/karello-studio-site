@@ -1,0 +1,27 @@
+- file: home.jpg
+  caption: "Home: the Daily Tray on the hill, your next Quilt on the boat"
+  alt: "Word Tray’s Home screen: indigo cloth with a stitched house on a hill for the Daily Tray, a rust Play sail for Quilt 1, and Bobbin the mender on the shore"
+- file: near-miss.jpg
+  caption: Three of a group right? Word Tray tells you
+  alt: "A board with one group found and four words linked by a red thread, and the note 3 of 4 match, 1 word away!"
+- file: won.jpg
+  caption: Find all four groups before the needles run out
+  alt: "A finished Daily Tray: four dyed patches over the 16 words, and a Share button"
+- file: race.jpg
+  caption: Race a friend nearby on the same board
+  alt: "A Nearby 2P Race, round 1: your board below and your opponent’s progress above"
+- file: race-result.jpg
+  caption: Most trays wins. A tie goes to fewer mistakes, then the faster time
+  alt: "The end of a race: a You Win! rosette, both players’ trays, mistakes and times, and a Rematch button"
+- file: persian.jpg
+  caption: 15 languages, Arabic, Persian and Hebrew included
+  alt: "A board in Persian, laid out right to left, with one group found"
+- file: sampler.jpg
+  caption: Stitch 24 achievements on your Sampler to earn new themes
+  alt: "The Sampler: 11 of 24 achievements sewn in a grid of embroidered badges"
+- file: archive.jpg
+  caption: Keep your streak and look back at past days in the Archive
+  alt: "The Daily Tray Archive: a current streak of 6, a best of 7, and a month of days as small quilts"
+- file: daylight.jpg
+  caption: "Light themes too: Home in Aizome Day"
+  alt: "The Home screen in the light Aizome Day theme: indigo stitches on unbleached linen"

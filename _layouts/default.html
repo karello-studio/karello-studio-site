@@ -40,16 +40,22 @@
   </script>
   {%- endif %}
   <link rel="stylesheet" href="/assets/style.css?v={{ site.time | date: '%s' }}">
-  {%- if page.css %}
-  <link rel="stylesheet" href="{{ page.css }}?v={{ site.time | date: '%s' }}">
-  {%- endif %}
+  {%- for css in page.css %}
+  <link rel="stylesheet" href="{{ css }}?v={{ site.time | date: '%s' }}">
+  {%- endfor %}
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/">Karello Studio</a>
     <nav>
-      <a href="/three-pebbles/"{% if page.url contains "/three-pebbles/" %} aria-current="page"{% endif %}>Three Pebbles</a>
-      <a href="/categrove/"{% if page.url contains "/categrove/" %} aria-current="page"{% endif %}>Categrove</a>
+      <details class="games-menu">
+        <summary{% if page.url contains "/three-pebbles/" or page.url contains "/categrove/" or page.url contains "/word-tray/" %} class="current"{% endif %}>Games</summary>
+        <ul>
+          <li><a href="/three-pebbles/"{% if page.url contains "/three-pebbles/" %} aria-current="page"{% endif %}><img src="/assets/three-pebbles-icon.png" alt="" width="24" height="24">Three Pebbles</a></li>
+          <li><a href="/categrove/"{% if page.url contains "/categrove/" %} aria-current="page"{% endif %}><img src="/assets/categrove-icon.png" alt="" width="24" height="24">Categrove</a></li>
+          <li><a href="/word-tray/"{% if page.url contains "/word-tray/" %} aria-current="page"{% endif %}><img src="/assets/word-tray-icon.png" alt="" width="24" height="24">Word Tray</a></li>
+        </ul>
+      </details>
       <a href="mailto:support@karellostudio.com">Contact</a>
     </nav>
   </header>
@@ -59,7 +65,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>© {{ site.time | date: "%Y" }} Karello Studio · <a href="mailto:support@karellostudio.com">support@karellostudio.com</a> · <a href="/press/">Press</a> · <a href="https://www.youtube.com/@KarelloStudio">YouTube</a>{% if page.url contains "/three-pebbles/" %} · <a href="/three-pebbles/privacy/">Privacy</a> · <a href="/three-pebbles/terms/">Terms</a>{% endif %}{% if page.url contains "/categrove/" %} · <a href="/categrove/privacy/">Privacy</a> · <a href="/categrove/terms/">Terms</a>{% endif %}</p>
+    <p>© {{ site.time | date: "%Y" }} Karello Studio · <a href="mailto:support@karellostudio.com">support@karellostudio.com</a> · <a href="/press/">Press</a> · <a href="https://www.youtube.com/@KarelloStudio">YouTube</a>{% if page.url contains "/three-pebbles/" %} · <a href="/three-pebbles/privacy/">Privacy</a> · <a href="/three-pebbles/terms/">Terms</a>{% endif %}{% if page.url contains "/categrove/" %} · <a href="/categrove/privacy/">Privacy</a> · <a href="/categrove/terms/">Terms</a>{% endif %}{% if page.url contains "/word-tray/" %} · <a href="/word-tray/privacy/">Privacy</a> · <a href="/word-tray/terms/">Terms</a>{% endif %}</p>
   </footer>
+  <script>
+    // Games menu: close on Escape or a click outside. Without this it still opens and closes by itself.
+    (() => {
+      const m = document.querySelector('.games-menu');
+      document.addEventListener('click', (e) => { if (m.open && !m.contains(e.target)) m.open = false; });
+      m.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+    })();
+  </script>
 </body>
 </html>

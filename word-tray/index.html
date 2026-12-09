@@ -1,0 +1,107 @@
+---
+title: "Word Tray: Daily Associations"
+description: Word Tray is a daily word puzzle from Karello Studio. Link 16 words into 4 groups, play offline in 15 languages, or race a friend nearby. Coming soon.
+main_class: game wt
+css: /assets/word-tray.css
+share_image: /assets/word-tray/word-tray-share.png
+share_alt: "Word Tray: a daily word puzzle, coming soon."
+---
+<section class="tp-hero">
+  <div>
+    <img class="tp-icon" src="/assets/word-tray-icon.png" alt="" width="80" height="80">
+    <h1>Word Tray</h1>
+    <p class="tp-tagline">Sixteen words. Four groups of four.</p>
+    <p class="tp-lede">A daily word puzzle you can play offline. Stitch together four words that belong together, find all four groups before the needles run out, or race a friend nearby on the same board.</p>
+    <div class="tp-hero-meta">
+      <span class="badge"><span class="dot" style="background: var(--primary)"></span>App Store: coming soon</span>
+      <span class="badge"><span class="dot" style="background: var(--primary)"></span>Google Play: coming soon</span>
+    </div>
+  </div>
+  <figure class="tp-phone"><img src="/assets/word-tray/board.jpg" alt="A Word Tray board: 16 words on indigo cloth, one group found as a rust patch, and a red thread linking the next words" width="880" height="1912"></figure>
+</section>
+
+<section class="tp-section">
+  <div class="tp-features">
+    <article class="tp-card">
+      <h3>A new tray every day</h3>
+      <p>A fresh Daily Tray every day: three everyday categories and one more from all 90. Keep your streak going.</p>
+    </article>
+    <article class="tp-card">
+      <h3>Race a friend nearby</h3>
+      <p>Play the same board side by side, over Wi-Fi or Bluetooth. No internet needed.</p>
+    </article>
+    <article class="tp-card">
+      <h3>15 languages</h3>
+      <p>English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Swedish, Turkish, Russian, Indonesian, Arabic, Persian and Hebrew. Read the menus in one and solve in another. Every puzzle is already on your device.</p>
+    </article>
+    <article class="tp-card">
+      <h3>Earn your themes</h3>
+      <p>Start with four themes. Stitch the 24 achievements on your Sampler to earn 48 more, a Night and a Daylight theme for each.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tp-section tp-shots">
+  <h2>See it in play</h2>
+  <p>Tap a screenshot for a closer look.</p>
+{% include shots-gallery.html phone=site.data.word_tray_shots tablet=site.data.word_tray_tablet dir="/assets/word-tray/" tw=1400 th=965 %}
+</section>
+
+<section class="tp-section">
+  <h2>How it plays</h2>
+  <div class="tp-features">
+    <article class="tp-card">
+      <h3>Stitch four</h3>
+      <p>Each board is a small quilt of 16 words. Drag or tap side by side to stitch together four that belong together.</p>
+    </article>
+    <article class="tp-card">
+      <h3>One word away</h3>
+      <p>Get three of a group right and Word Tray tells you: “3 of 4 match, 1 word away!”</p>
+    </article>
+    <article class="tp-card">
+      <h3>Three needles</h3>
+      <p>Each wrong guess costs a needle, and you have 3. Find all four groups before they run out.</p>
+    </article>
+    <article class="tp-card">
+      <h3>Ask Bobbin</h3>
+      <p>Stuck? Every board comes with one free hint. Bobbin names one of the groups or shows you two words that belong together.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tp-section">
+  <h2>Free to play. One unlock for everything.</h2>
+  <div class="tp-tiers">
+    <article class="tp-card">
+      <h3>Free</h3>
+      <ul class="tp-perks">
+        <li>A Daily Tray every day</li>
+        <li>15 numbered Quilts to play at your own pace</li>
+        <li>The Archive’s last 30 days: today and any day you played</li>
+        <li>One hint a board</li>
+        <li>4 themes to start, and 48 more to earn through play. Themes are never sold.</li>
+      </ul>
+    </article>
+    <article class="tp-card tp-tier-top">
+      <h3>Lifetime Unlock</h3>
+      <ul class="tp-perks">
+        <li>All 90 categories in all 15 languages, and the categories we add later</li>
+        <li>Endless Quilts from #16 on</li>
+        <li>The full 12-month Archive</li>
+        <li>Unlimited hints</li>
+      </ul>
+    </article>
+  </div>
+  <p class="tp-tier-note">One-time purchase. No subscription. In the app’s shop.</p>
+</section>
+
+<section class="tp-section">
+  <h2>Fair by design</h2>
+  <div class="tp-fair">
+    {% assign check = '<span class="tp-check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d1a23a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' %}
+    <div class="tp-card">{{ check }}<div><h3>Ads only when you ask</h3><p>An ad only plays when you choose to watch one, for an extra hint, a bonus puzzle or one more needle.</p></div></div>
+    <div class="tp-card">{{ check }}<div><h3>No account</h3><p>Your progress, streaks and themes stay on your device. Wi-Fi and Bluetooth are used only when you host or join a race. See the <a href="/word-tray/privacy/">privacy policy</a>.</p></div></div>
+  </div>
+</section>
+
+{% include shots-viewer.html phone=site.data.word_tray_shots tablet=site.data.word_tray_tablet dir="/assets/word-tray/" %}

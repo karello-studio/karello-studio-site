@@ -56,6 +56,20 @@ body:has(main.game) .site-header, body:has(main.game) .site-footer { max-width: 
 nav { display: flex; gap: 20px; font-size: 15px; }
 nav a { color: var(--muted); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--fg); }
+/* Games menu: details/summary, so it works with no script; a small one in the layout closes it on Escape or an outside click */
+nav { align-items: center; }
+.games-menu { position: relative; }
+.games-menu summary { list-style: none; cursor: pointer; color: var(--muted); display: flex; align-items: center; gap: 6px; border-radius: 6px; }
+.games-menu summary::-webkit-details-marker { display: none; }
+.games-menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.games-menu[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.games-menu summary:hover, .games-menu summary.current, .games-menu[open] summary { color: var(--fg); }
+.games-menu summary:focus-visible, .games-menu a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.games-menu ul { position: absolute; right: -12px; top: calc(100% + 12px); z-index: 10; min-width: 200px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .7); }
+.games-menu a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 9px; white-space: nowrap; }
+.games-menu a:hover { background: var(--surface-hi); }
+.games-menu a[aria-current] { background: var(--surface-hi); }
+.games-menu img { border-radius: 6px; display: block; }
 
 main { flex: 1; padding-bottom: 64px; }
 .site-footer {
