@@ -13,7 +13,8 @@ share_alt: "Word Tray: a daily word puzzle, coming soon."
     <p class="tp-tagline">Sixteen words. Four groups of four.</p>
     <p class="tp-lede">A daily word puzzle you can play offline. Stitch together four words that belong together, find all four groups before the needles run out, or race a friend nearby on the same board.</p>
     <div class="tp-hero-meta">
-      <span class="badge"><span class="dot" style="background: var(--primary)"></span>App Store: coming soon</span>
+      {%- assign wt_tf = site.data.word_tray.testflight | strip %}
+      <span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if wt_tf != "" %}<a href="{{ wt_tf }}">iOS beta on TestFlight</a>{% else %}App Store: coming soon{% endif %}</span>
       <span class="badge"><span class="dot" style="background: var(--primary)"></span>Google Play: coming soon</span>
     </div>
   </div>

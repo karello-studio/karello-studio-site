@@ -50,13 +50,14 @@ css: [/assets/categrove.css, /assets/word-tray.css]
     <figure class="tp-phone feature-phone"><img src="/assets/categrove/card.jpg" alt="Categrove: the Home screen at night, with Charlie the cat under the trees" width="442" height="960" loading="lazy"></figure>
   </div>
   {%- endunless %}
+  {%- assign wt_tf = site.data.word_tray.testflight | strip %}
   <div class="feature-game wt">
     <div class="feature-text">
       <img src="/assets/word-tray-icon.png" alt="" width="64" height="64">
       <h3><a class="feature-title" href="/word-tray/">Word Tray</a></h3>
       <p class="tp-tagline">Sixteen words. Four groups of four.</p>
       <p>A daily word puzzle you can play offline. Find what links 16 words, or race a friend nearby on the same board.</p>
-      <span class="feature-meta"><span class="badge"><span class="dot" style="background: var(--primary)"></span>Coming soon</span><span class="feature-more" aria-hidden="true">See the game →</span></span>
+      <span class="feature-meta"><span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if wt_tf != "" %}<a href="{{ wt_tf }}">iOS beta on TestFlight</a>{% else %}Coming soon{% endif %}</span><span class="feature-more" aria-hidden="true">See the game →</span></span>
     </div>
     <figure class="tp-phone feature-phone"><img src="/assets/word-tray/card.jpg" alt="Word Tray: the Home screen, stitched in white on indigo cloth, with Bobbin the mender on the shore" width="442" height="960" loading="lazy"></figure>
   </div>
