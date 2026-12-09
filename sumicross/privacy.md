@@ -13,11 +13,15 @@ This policy covers the **Sumicross** app (the "App") from **Karello Studio** ("w
 
 ## What we collect
 
-We have no accounts or servers, and we don't keep any data from the App. Your game data, such as your solved levels, daily puzzle streaks, active drafts, earned or unlocked looks, and language preferences, stays on your device and can be included in your own device backups.
+We have no accounts or servers, and we don't keep any data from the App. Your game data, such as your solved levels, daily puzzle streaks, active drafts, Hanko Seal achievements, earned looks, and language preferences, stays on your device and can be included in your own device backups.
 
 ## Purchases
 
 The App Store and Google Play handle payments under their own privacy policies ([Apple](https://www.apple.com/legal/privacy/), [Google](https://policies.google.com/privacy)). We expect them to protect your data to the same standard as this policy. We never see your payment details.
+
+## Game Center and Google Play Games
+
+If you are signed in to Apple Game Center (on iOS) or Google Play Games (on Android), your unlocked achievements and account display name are shared with Apple or Google to sync your earned Hanko Seals across devices, and other players may see them according to your account privacy settings. These services may also collect their own usage data under the [Apple](https://www.apple.com/legal/privacy/) and [Google](https://policies.google.com/privacy) privacy policies.
 
 ## Ads
 
