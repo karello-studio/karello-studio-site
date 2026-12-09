@@ -1,0 +1,21 @@
+- file: home.jpg
+  caption: "Forehead, Act and Reverse party charades from one clean Folded Monolith screen"
+  alt: "Browcard Home screen in Gallery Slate: Play card with Forehead, Act and Reverse modes, Decks counter, Nearby Room, and Custom deck button"
+- file: play.jpg
+  caption: "Forehead tilt down for Got it, tilt up to Pass — or tap in Act and Reverse mode"
+  alt: "Browcard Act round screen displaying the prompt card Flamingo above Pass and Got it action bars"
+- file: decks.jpg
+  caption: "20 themed offline decks across Act, Sound and Describe categories in 15 languages"
+  alt: "Browcard Decks browser with All, Act, Sound and Describe filters and 20 themed decks starting with Animals and Actions"
+- file: lobby.jpg
+  caption: "Link 2 to 8 phones over Wi-Fi and Bluetooth Nearby Rooms for secret actor cards"
+  alt: "Browcard Nearby Room lobby showing the host player seat, active deck and turn mode controls"
+- file: fa.jpg
+  caption: "Native right-to-left layout and full deck translations across 15 bundled languages"
+  alt: "Browcard Home screen in Persian with right-to-left alignment and localized deck labels"
+- file: summary.jpg
+  caption: "Every round ends with a clean Got it vs Passed recap you can copy and share"
+  alt: "Browcard round summary screen showing 4 of 5 cards got right, passed words, Play Again and Decks buttons"
+- file: settings.jpg
+  caption: "Customize round timer, card-switch delay, 5 paper looks and 15 languages with zero account"
+  alt: "Browcard Settings in warm Gallery Bone paper look showing 5 look swatches, 15 languages, round timer and card-switch delay slider"

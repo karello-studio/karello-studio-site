@@ -1,0 +1,107 @@
+---
+title: "Browcard: Charades Party Game"
+description: Offline forehead, acting and reverse party charades in 15 languages from Karello Studio. 20 bundled decks, 2–8 phone Nearby Rooms, custom decks, and zero forced ads. Coming soon.
+main_class: game bc
+css: /assets/browcard.css
+share_image: /assets/browcard/browcard-share.png
+share_alt: "Browcard: Forehead, Act & Reverse party charades in 15 languages."
+---
+<section class="tp-hero">
+  <div>
+    <img class="tp-icon" src="/assets/browcard-icon.png" alt="" width="80" height="80">
+    <h1>Browcard</h1>
+    <p class="tp-tagline">Forehead, Act &amp; Reverse party charades in Gallery Slate.</p>
+    <p class="tp-lede">Hold the phone to your forehead and tilt to score, pass a phone around the table for silent acting, or flip into Reverse so the whole room acts at once. Everything runs offline in 15 languages with zero accounts.</p>
+    <div class="tp-hero-meta">
+      {%- assign bc_tf = site.data.browcard.testflight | strip %}
+      <span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if bc_tf != "" %}<a href="{{ bc_tf }}">iOS beta on TestFlight</a>{% else %}App Store: coming soon{% endif %}</span>
+      <span class="badge"><span class="dot" style="background: var(--primary)"></span>Google Play: coming soon</span>
+    </div>
+  </div>
+  <figure class="tp-phone"><img src="/assets/browcard/home.jpg" alt="Browcard Home screen in Gallery Slate: Play card with Forehead, Act and Reverse modes, Decks, Nearby Room, and Custom deck buttons" width="880" height="1912"></figure>
+</section>
+
+<section class="tp-section">
+  <div class="tp-features">
+    <article class="tp-card">
+      <h3>Forehead tilt, Act &amp; Reverse</h3>
+      <p>Tilt down for Got it and tilt up to Pass in Forehead mode, tap through prompts face-to-face in Act, or turn on Reverse so the whole group acts for one guesser.</p>
+    </article>
+    <article class="tp-card">
+      <h3>100% offline &amp; zero accounts</h3>
+      <p>Every prompt deck, custom card, and round recap stays right on your device. No sign-ups, no energy meters, and no waiting on a server at the party.</p>
+    </article>
+    <article class="tp-card">
+      <h3>15 languages with native RTL</h3>
+      <p>Play in English, German, French, Spanish, Italian, Dutch, Portuguese, Polish, Swedish, Turkish, Indonesian, Russian, Arabic, Persian and Hebrew with full right-to-left layout.</p>
+    </article>
+    <article class="tp-card">
+      <h3>2 to 8 phones over Nearby Rooms</h3>
+      <p>Link friends across nearby iOS and Android devices over local Wi-Fi or Bluetooth so actors see secret prompt cards synced round by round.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tp-section tp-shots">
+  <h2>See it in play</h2>
+  <p>Tap a screenshot for a closer look.</p>
+{% include shots-gallery.html phone=site.data.browcard_shots tablet=site.data.browcard_tablet dir="/assets/browcard/" tw=1400 th=1050 %}
+</section>
+
+<section class="tp-section">
+  <h2>Built for real living rooms</h2>
+  <div class="tp-features">
+    <article class="tp-card">
+      <h3>Adjustable pace &amp; delay</h3>
+      <p>Set round timers from 30 to 120 seconds and tune card-switch delay so kids and fast teams never skip two cards by accident.</p>
+    </article>
+    <article class="tp-card">
+      <h3>Act, Sound &amp; Describe filters</h3>
+      <p>Browse 20 bundled decks tagged by play style, or mix and filter directly on the Decks board before starting a round.</p>
+    </article>
+    <article class="tp-card">
+      <h3>Custom word decks</h3>
+      <p>Write inside jokes, classroom vocabulary, or family topics into your own reusable decks—stored locally with zero limits.</p>
+    </article>
+    <article class="tp-card">
+      <h3>Five paper looks</h3>
+      <p>Switch effortlessly between dark and warm-paper palettes—Gallery Slate, Gallery Bone, Obsidian Ochre, Deep Sage, and Studio Paper.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tp-section">
+  <h2>Generous Starter decks. One unlock for all 20.</h2>
+  <div class="tp-tiers">
+    <article class="tp-card">
+      <h3>Starter</h3>
+      <ul class="tp-perks">
+        <li>12 Starter decks unlocked forever across all 15 languages</li>
+        <li>Forehead, Act, and Reverse modes + full Nearby Rooms (2–8 phones)</li>
+        <li>Custom deck builder with local save</li>
+        <li>Optional G-rated rewarded ad to borrow any locked deck for a round</li>
+        <li>All 5 Folded Monolith paper looks &amp; accessibility controls</li>
+      </ul>
+    </article>
+    <article class="tp-card tp-tier-top">
+      <h3>Lifetime Unlock</h3>
+      <ul class="tp-perks">
+        <li>All 20 bundled decks unlocked permanently across all 15 languages</li>
+        <li>Everyone in your Nearby Room uses the host’s unlocked decks</li>
+        <li>Zero ad prompts forever across every deck and mode</li>
+      </ul>
+    </article>
+  </div>
+  <p class="tp-tier-note">One-time purchase. No subscription. Shared across your store family.</p>
+</section>
+
+<section class="tp-section">
+  <h2>Fair by design</h2>
+  <div class="tp-fair">
+    {% assign check = '<span class="tp-check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c84c2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' %}
+    <div class="tp-card">{{ check }}<div><h3>Ads only when you ask</h3><p>There are no forced ads between rounds. An optional, child-directed rewarded ad plays only if you choose to borrow a locked deck for a round, and never with Lifetime.</p></div></div>
+    <div class="tp-card">{{ check }}<div><h3>No account</h3><p>All decks, custom lists, scores and preferences stay on your device. Nearby play only connects over your local room. See the <a href="/browcard/privacy/">privacy policy</a>.</p></div></div>
+  </div>
+</section>
+
+{% include shots-viewer.html phone=site.data.browcard_shots tablet=site.data.browcard_tablet dir="/assets/browcard/" %}
