@@ -7,13 +7,13 @@ sitemap: false
 
 # Privacy Policy for Couch Spy
 
-**Last Updated:** December 4, 2026
+**Last Updated:** December 9, 2026
 
 This policy covers the **Couch Spy** app (the "App") from **Karello Studio** ("we", "us").
 
 ## What we collect
 
-We have no accounts or servers, and we don't keep any data from the App. Your game data, such as player names, settings, Wardrobe theme, recently played words and purchases, stays on your device and can be included in your own device backups.
+We have no accounts or servers, and we don't keep any data from the App. Your game data, such as player names, settings, Case files progress, Wardrobe theme, recently played words and purchases, stays on your device and can be included in your own device backups.
 
 ## Purchases
 
@@ -21,7 +21,7 @@ The App Store and Google Play handle payments under their own privacy policies (
 
 ## Ads
 
-Couch Spy shows an ad only when you choose to watch one, to borrow a locked category for a round. The ads come from Google AdMob. Only then does the ad service start and Google may receive technical information such as your IP address, approximate location, device identifiers and details, diagnostics and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never choose to watch an ad, the ad service never starts. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
+Couch Spy shows an ad only when you choose to watch one, to borrow a locked category for a round. The ads come from Google AdMob. Only then does the ad service start and Google may receive technical information such as your IP address, approximate location, device identifiers and details, crash and performance data, diagnostics, and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never choose to watch an ad, the ad service never starts. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
 
 ## Nearby play
 
@@ -29,7 +29,7 @@ Nearby play connects devices directly using Bluetooth and your local network and
 
 ## Your choices
 
-You can change permissions in your device settings, and ad privacy choices in the App's Wardrobe where Google offers them. You can also reset or delete your advertising ID in your device settings; Couch Spy does not use it. Uninstalling the App or clearing its data removes your game data from the device.
+You can change permissions in your device settings, and Privacy options in the App's Wardrobe where Google requires them. You can also reset or delete your advertising ID in your device settings; Couch Spy does not use it. Uninstalling the App or clearing its data removes your game data from the device.
 
 Depending on where you live, you may have rights over your personal data, such as access, correction, deletion and complaining to a regulator. We hold none of it ourselves, but you're welcome to contact us.
 
