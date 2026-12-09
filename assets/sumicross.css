@@ -1,0 +1,9 @@
+/* Sumicross: uses the vermilion hanko seal accent in place of the site's purple.
+   Loaded by the Sumicross page and the home page (its card); every rule is scoped to .sc. */
+.sc { --primary: #e25840; }
+.sc .tp-phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, .03), 0 30px 80px -20px rgba(226, 88, 64, .3); }
+main.sc .tp-phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
+.sc .tp-features .tp-card h3, .sc .tp-tiers .tp-card h3 { margin-top: 0; }
+.sc .tp-tier-top { box-shadow: 0 20px 60px -30px rgba(226, 88, 64, .5); }
+.sc .tp-check { background: rgba(226, 88, 64, .14); }
+@media (min-width: 861px) { .sc .tp-fair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
