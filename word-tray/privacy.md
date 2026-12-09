@@ -7,7 +7,7 @@ sitemap: false
 
 # Privacy Policy for Word Tray
 
-**Last Updated:** December 4, 2026
+**Last Updated:** December 8, 2026
 
 This policy covers the **Word Tray** app (the "App") from **Karello Studio** ("we", "us").
 
@@ -21,7 +21,7 @@ The App Store and Google Play handle payments under their own privacy policies (
 
 ## Ads
 
-Word Tray shows an ad only when you choose to watch one, such as for an extra hint or a bonus puzzle. The ads come from Google AdMob. Only then does the ad service start and Google may receive technical information such as your IP address, approximate location, device identifiers and details, diagnostics and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never choose to watch an ad, the ad service never starts. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
+Word Tray shows an ad only when you choose to watch one, such as for an extra hint, a bonus puzzle, or an extra needle to continue a board. The ads come from Google AdMob. Only then does the ad service start and Google may receive technical information such as your IP address, approximate location, device identifiers and details, diagnostics and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never choose to watch an ad, the ad service never starts. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
 
 ## Nearby play
 
