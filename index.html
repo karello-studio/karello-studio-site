@@ -1,8 +1,8 @@
 ---
 title: Karello Studio
-description: "Karello Studio makes small, thoughtful games: Three Pebbles, a calm mill game; Categrove, a party word game; and Word Tray, a daily word puzzle."
+description: "Karello Studio makes small, thoughtful games: Three Pebbles, a calm mill game; Categrove, a party word game; Word Tray, a daily word puzzle; Couch Spy, an offline imposter word party game; and Sumicross, calm 7x7 mini crosswords."
 main_class: game
-css: [/assets/categrove.css, /assets/word-tray.css]
+css: [/assets/categrove.css, /assets/word-tray.css, /assets/couch-spy.css, /assets/sumicross.css]
 ---
 <section class="home-hero">
   <svg class="tp-board-motif" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
@@ -60,5 +60,27 @@ css: [/assets/categrove.css, /assets/word-tray.css]
       <span class="feature-meta"><span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if wt_tf != "" %}<a href="{{ wt_tf }}">iOS beta on TestFlight</a>{% else %}Coming soon{% endif %}</span><span class="feature-more" aria-hidden="true">See the game →</span></span>
     </div>
     <figure class="tp-phone feature-phone"><img src="/assets/word-tray/card.jpg" alt="Word Tray: the Home screen, stitched in white on indigo cloth, with Bobbin the mender on the shore" width="442" height="960" loading="lazy"></figure>
+  </div>
+  {%- assign cs_tf = site.data.couch_spy.testflight | strip %}
+  <div class="feature-game cs">
+    <div class="feature-text">
+      <img src="/assets/couch-spy-icon.png" alt="" width="64" height="64">
+      <h3><a class="feature-title" href="/couch-spy/">Couch Spy</a></h3>
+      <p class="tp-tagline">One secret word. One spy at the table.</p>
+      <p>An offline imposter word party game for 3–12 players. Pass one phone or link nearby over Wi-Fi and Bluetooth across 15 languages.</p>
+      <span class="feature-meta"><span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if cs_tf != "" %}<a href="{{ cs_tf }}">iOS beta on TestFlight</a>{% else %}Coming soon{% endif %}</span><span class="feature-more" aria-hidden="true">See the game →</span></span>
+    </div>
+    <figure class="tp-phone feature-phone"><img src="/assets/couch-spy/card.jpg" alt="Couch Spy: the Midnight Trench Home screen under a warm sodium streetlamp" width="442" height="960" loading="lazy"></figure>
+  </div>
+  {%- assign sc_tf = site.data.sumicross.testflight | strip %}
+  <div class="feature-game sc">
+    <div class="feature-text">
+      <img src="/assets/sumicross-icon.png" alt="" width="64" height="64">
+      <h3><a class="feature-title" href="/sumicross/">Sumicross</a></h3>
+      <p class="tp-tagline">Calm 7×7 mini crosswords in sumi ink.</p>
+      <p>An untimed 7×7 crossword washed in ink on handmade washi paper. Pick a clue with a plain rule, place 8 letter tiles, and play offline in 15 languages.</p>
+      <span class="feature-meta"><span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if sc_tf != "" %}<a href="{{ sc_tf }}">iOS beta on TestFlight</a>{% else %}Coming soon{% endif %}</span><span class="feature-more" aria-hidden="true">See the game →</span></span>
+    </div>
+    <figure class="tp-phone feature-phone"><img src="/assets/sumicross/card.jpg" alt="Sumicross: the Home screen in Morning Washi with Sora perched beside Play Level 12" width="442" height="960" loading="lazy"></figure>
   </div>
 </section>

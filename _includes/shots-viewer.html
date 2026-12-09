@@ -4,7 +4,8 @@
 {%- endcomment %}
 <dialog class="viewer" aria-label="Screenshots">
   <div class="viewer-track">
-  {% assign all_shots = include.phone | concat: include.tablet %}
+  {% assign all_shots = include.phone %}
+  {% if include.tablet and include.tablet.size > 0 %}{% assign all_shots = all_shots | concat: include.tablet %}{% endif %}
   {% for s in all_shots %}
     <figure><img src="{{ include.dir }}{{ s.file }}" alt="{{ s.alt | default: s.caption }}" loading="lazy"><figcaption>{{ s.caption }}</figcaption></figure>
   {% endfor %}

@@ -3,10 +3,12 @@
   dir (the images' folder, ending in /), tw and th (a tablet image's width and height).
   Pair it with shots-viewer.html. Three Pebbles still has its own copy of this markup.
 {%- endcomment %}
+{%- if include.tablet and include.tablet.size > 0 %}
   <div class="tp-seg" role="radiogroup" aria-label="Device">
     <input type="radio" name="device" id="seg-phone" checked><label for="seg-phone">Phone</label>
     <input type="radio" name="device" id="seg-tablet"><label for="seg-tablet">Tablet</label>
   </div>
+{%- endif %}
 
   <div class="shots phone">
   {% for s in include.phone %}
@@ -19,6 +21,7 @@
   {% endfor %}
   </div>
 
+{%- if include.tablet and include.tablet.size > 0 %}
   <div class="shots tablet">
   {% assign phone_count = include.phone | size %}
   {% for s in include.tablet %}
@@ -30,3 +33,4 @@
     </figure>
   {% endfor %}
   </div>
+{%- endif %}
