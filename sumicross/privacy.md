@@ -1,5 +1,5 @@
 ---
-title: Privacy Policy — Sumicross
+title: "Privacy Policy: Sumicross"
 description: How Sumicross handles data, including what stays on your device and how optional ads work.
 permalink: /sumicross/privacy/
 sitemap: false

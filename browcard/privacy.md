@@ -1,5 +1,5 @@
 ---
-title: Privacy Policy — Browcard
+title: "Privacy Policy: Browcard"
 description: How Browcard handles data, including what stays on your device, how optional rewarded ads work, and what nearby players see.
 permalink: /browcard/privacy/
 sitemap: false

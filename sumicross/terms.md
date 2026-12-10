@@ -1,5 +1,5 @@
 ---
-title: Terms of Use — Sumicross
+title: "Terms of Use: Sumicross"
 description: The terms of use for Sumicross, the 7x7 mini crossword game from Karello Studio.
 permalink: /sumicross/terms/
 sitemap: false

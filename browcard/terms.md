@@ -1,5 +1,5 @@
 ---
-title: Terms of Use — Browcard
+title: "Terms of Use: Browcard"
 description: The terms of use for Browcard, the offline party charades game from Karello Studio.
 permalink: /browcard/terms/
 sitemap: false
