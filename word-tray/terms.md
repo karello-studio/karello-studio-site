@@ -1,5 +1,5 @@
 ---
-title: Terms of Use — Word Tray
+title: "Terms of Use: Word Tray"
 description: The terms of use for Word Tray, the word puzzle game from Karello Studio.
 permalink: /word-tray/terms/
 sitemap: false
@@ -7,13 +7,13 @@ sitemap: false
 
 # Terms of Use for Word Tray
 
-**Last Updated:** December 4, 2026
+**Last Updated:** December 10, 2026
 
 These terms apply to the **Word Tray** app (the "App") from **Karello Studio** ("we", "us"). By using the App, you agree to them.
 
 ## Using the App
 
-The App and its content belong to us. We give you a personal, non-transferable licence to use it for your own non-commercial use. You may not copy, modify, reverse-engineer, resell or redistribute it, except where the law allows. Some parts, such as word lists, sounds and fonts, come from others under their own licences, listed in the App.
+The App and its content belong to us. We give you a personal, non-transferable licence to use it for your own non-commercial use. You may not copy, modify, reverse-engineer, resell or redistribute it, except where the law allows. Some parts, such as sounds and fonts, come from others under their own licences, listed in the App. The word lists draw on Wikidata, which is public domain (CC0), and on our own lists.
 
 If you downloaded the App from the App Store, Apple's [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies, and it wins if the two conflict.
 

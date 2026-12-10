@@ -1,5 +1,5 @@
 ---
-title: Privacy Policy — Couch Spy
+title: "Privacy Policy: Couch Spy"
 description: How Couch Spy handles data, including what stays on your device, how ads work, and what nearby players see.
 permalink: /couch-spy/privacy/
 sitemap: false
@@ -7,21 +7,25 @@ sitemap: false
 
 # Privacy Policy for Couch Spy
 
-**Last Updated:** December 9, 2026
+**Last Updated:** December 10, 2026
 
 This policy covers the **Couch Spy** app (the "App") from **Karello Studio** ("we", "us").
 
 ## What we collect
 
-We have no accounts or servers, and we don't keep any data from the App. Your game data, such as player names, settings, Case files progress, Wardrobe theme, recently played words and purchases, stays on your device and can be included in your own device backups.
+We have no accounts or servers, and the App sends us no personal information. Your game data, such as player names, settings, Case files progress, Wardrobe theme, recently played words and purchases, stays on your device and can be included in your own device backups. If you email us, such as with Send feedback in the App, we receive what you choose to send, including the app version, system and language it fills in.
 
 ## Purchases
 
 The App Store and Google Play handle payments under their own privacy policies ([Apple](https://www.apple.com/legal/privacy/), [Google](https://policies.google.com/privacy)). We expect them to protect your data to the same standard as this policy. We never see your payment details.
 
+## Game Center and Google Play Games
+
+If you're signed in, your achievements and account name go to Apple or Google, and other players may see them. These services may also collect their own usage data under their own privacy policies ([Apple](https://www.apple.com/legal/privacy/), [Google](https://policies.google.com/privacy)). Data sent to Google's ad and game services is encrypted in transit.
+
 ## Ads
 
-Couch Spy shows an ad only when you choose to watch one, to borrow a locked category for a round. The ads come from Google AdMob. Only then does the ad service start and Google may receive technical information such as your IP address, approximate location, device identifiers and details, crash and performance data, diagnostics, and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never choose to watch an ad, the ad service never starts. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
+Couch Spy shows an ad only when you choose to watch one, to borrow a locked category for a round. The ads come from Google AdMob. Only then does the App request an ad, and Google may receive technical information such as your IP address, approximate location, device identifiers and details, crash and performance data, diagnostics, and how you interact with the ad. Every ad is requested as child-directed, so ads are never personalised, and the App does not read your device's advertising ID. If you never choose to watch an ad, the App never requests one. [Google's privacy policy](https://policies.google.com/privacy) applies to what it receives. We expect them to protect your data to the same standard as this policy.
 
 ## Nearby play
 

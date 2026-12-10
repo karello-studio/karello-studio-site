@@ -1,12 +1,12 @@
 ---
-title: Privacy Policy — Three Pebbles
+title: "Privacy Policy: Three Pebbles"
 description: How Three Pebbles handles data, including what stays on your device, how ads work, and the choices you have.
 permalink: /three-pebbles/privacy/
 ---
 
 # Privacy Policy for Three Pebbles
 
-**Last Updated:** November 14, 2026
+**Last Updated:** December 10, 2026
 
 This policy covers the **Three Pebbles** app (the "App") from **Karello Studio** ("we", "us").
 
@@ -26,7 +26,7 @@ Data sent to Google's ad and game services is encrypted in transit. See the [Goo
 
 ## Nearby multiplayer
 
-Nearby play connects devices directly using Bluetooth, your local network and, on older Android versions, the location permission. The App doesn't read your location. Nearby players, and anyone on the same network while you host, can see your display name, whether your device is an iPhone or Android, and a random ID the App creates when it's installed. The connection isn't encrypted.
+Nearby play connects devices directly using Bluetooth, your local network and, on older Android versions, the location permission. The App doesn't read your location. Nearby players, and anyone on the same network while you host, can see your display name, whether your device is an iPhone or Android, and a random ID the App creates when it's installed. Your display name is your device's name until you change it. The connection isn't encrypted.
 
 ## Your choices
 

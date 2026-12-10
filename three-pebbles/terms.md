@@ -1,5 +1,5 @@
 ---
-title: Terms of Use — Three Pebbles
+title: "Terms of Use: Three Pebbles"
 description: The terms of use for Three Pebbles, the mill strategy game from Karello Studio.
 permalink: /three-pebbles/terms/
 ---

@@ -1,5 +1,5 @@
 ---
-title: Terms of Use — Couch Spy
+title: "Terms of Use: Couch Spy"
 description: The terms of use for Couch Spy, the party word game from Karello Studio.
 permalink: /couch-spy/terms/
 sitemap: false

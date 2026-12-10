@@ -1,5 +1,5 @@
 ---
-title: Terms of Use — Categrove
+title: "Terms of Use: Categrove"
 description: The terms of use for Categrove, the party word game from Karello Studio.
 permalink: /categrove/terms/
 sitemap: false
