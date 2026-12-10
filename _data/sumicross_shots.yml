@@ -1,24 +1,24 @@
 - file: board.jpg
   caption: "7×7 mini crosswords washed in sumi ink: tap any clue and spell from 8 letter tiles"
-  alt: "A Sumicross puzzle in Midnight Sumi: a 7x7 grid with celadon solved clues, vermilion hanko intersection rings, an active gold clue column, and an 8-tile tray below"
+  alt: "A Sumicross puzzle in Night Enso: a 7x7 grid with four-tier solved ink contrast, crossing lock dots, dashed draft borders, vermilion active cursor, and an 8-tile row below"
 - file: home.jpg
-  caption: "Home in Midnight Sumi: Sora the kingfisher beside your current Canal level and streak"
-  alt: "Sumicross Home screen in Midnight Sumi: Play Level 12 medallion with Sora perched on the ring, 6d streak pill, and navigation for Canal, Daily, Pass and Atelier"
+  caption: "Home in Night Enso: Sora perched on the dry-brush circle above Play Level 12"
+  alt: "Sumicross Home screen in Night Enso with Sora perched on the enso brush ring, Play Level 12 hanko chop, 6d streak indicator, and bottom links for Levels, Daily, Pass and Atelier"
 - file: solved.jpg
   caption: Intersections lock as you solve, turning each board into a Keepsake
-  alt: "A solved Sumicross grid washed in celadon tiles on warm Morning Washi paper with Keepsake complete summary and Next Level button"
+  alt: "A solved Sumicross grid on warm Morning Washi paper with distinct across, down and crossing ink tiers and a Keepsake summary footer"
 - file: daily.jpg
-  caption: A fresh Daily board every day, plus the full 365-day Archive
-  alt: "Daily and Archive screen showing solved green circles, today's gold seal, and 6-day streak"
+  caption: A fresh Daily board every day, plus a 365-day Archive
+  alt: "Daily and Archive calendar on warm paper showing Today's enso seal, monthly grid, streak tallies and Pass archive link"
 - file: arabic.jpg
   caption: "15 languages with full RTL mirroring, including Arabic, Persian and Hebrew"
-  alt: "A Sumicross puzzle in Arabic laid out right to left in Midnight Sumi"
+  alt: "A Sumicross puzzle in Arabic laid out right to left in Night Enso"
 - file: levels.jpg
-  caption: Follow the numbered Ink River Route at your own pace
-  alt: "Canal Route level map showing numbered stepping stones along a meandering river on warm washi paper"
+  caption: Follow numbered Levels along a quiet brush spine at your own pace
+  alt: "Levels screen showing numbered stepping stones along a winding dry-brush line with Starter 24 and All 90 tabs"
 - file: atelier.jpg
-  caption: "Ink Atelier: pick sounds, music, Reduce Motion, 52 Night & Day looks and any language"
-  alt: "Ink Atelier screen showing Hanko Seals progress, open audio toggles, Night and Day inkstone palette swatches, and 15 language buttons"
+  caption: "Ink Atelier: adjust sounds, music, Reduce Motion, 52 Night & Day looks and any language"
+  alt: "Ink Atelier showing Night Enso specimen tiles, audio toggles, 24 Hanko Seals progress, How to Play and language sheet trigger"
 - file: celadon.jpg
-  caption: "52 craft palettes earned by playing, including Midnight Sumi, Morning Washi and Celadon Mist"
+  caption: "52 craft palettes earned by playing, including Night Enso, Morning Washi and Celadon Mist"
   alt: "Sumicross Home screen in the pale sage Celadon Mist look"

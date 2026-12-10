@@ -5,6 +5,16 @@ plugins:
   - jekyll-sitemap
 exclude:
   - README.md
+  # Hide Sumicross and Browcard game pages and assets for now (privacy/ and terms/ stay live).
+  # To bring either back: remove its exclude lines below and restore index.html description/css.
+  - sumicross/index.html
+  - assets/sumicross
+  - assets/sumicross-icon.png
+  - assets/sumicross.css
+  - browcard/index.html
+  - assets/browcard
+  - assets/browcard-icon.png
+  - assets/browcard.css
 defaults:
   - scope: { path: "" }
     values: { layout: default }

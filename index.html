@@ -1,8 +1,12 @@
 ---
 title: Karello Studio
-description: "Karello Studio makes small, thoughtful games: Three Pebbles, a calm mill game; Categrove, a party word game; Word Tray, a daily word puzzle; Couch Spy, an offline imposter word party game; Sumicross, calm 7x7 mini crosswords; and Browcard, an offline party charades game."
+description: "Karello Studio makes small, thoughtful games: Three Pebbles, a calm mill game; Categrove, a party word game; Word Tray, a daily word puzzle; and Couch Spy, an offline imposter word party game."
+# Full 6-game description when Sumicross and Browcard are public:
+# description: "Karello Studio makes small, thoughtful games: Three Pebbles, a calm mill game; Categrove, a party word game; Word Tray, a daily word puzzle; Couch Spy, an offline imposter word party game; Sumicross, calm 7x7 mini crosswords; and Browcard, an offline party charades game."
 main_class: game
-css: [/assets/categrove.css, /assets/word-tray.css, /assets/couch-spy.css, /assets/sumicross.css, /assets/browcard.css]
+css: [/assets/categrove.css, /assets/word-tray.css, /assets/couch-spy.css]
+# Full CSS list when Sumicross and Browcard are public:
+# css: [/assets/categrove.css, /assets/word-tray.css, /assets/couch-spy.css, /assets/sumicross.css, /assets/browcard.css]
 ---
 <section class="home-hero">
   <svg class="tp-board-motif" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
@@ -72,17 +76,20 @@ css: [/assets/categrove.css, /assets/word-tray.css, /assets/couch-spy.css, /asse
     </div>
     <figure class="tp-phone feature-phone"><img src="/assets/couch-spy/card.jpg" alt="Couch Spy: the Midnight Trench Home screen under a warm sodium streetlamp" width="442" height="960" loading="lazy"></figure>
   </div>
+  {%- unless site.exclude contains "sumicross/index.html" %}
   {%- assign sc_tf = site.data.sumicross.testflight | strip %}
   <div class="feature-game sc">
     <div class="feature-text">
       <img src="/assets/sumicross-icon.png" alt="" width="64" height="64">
       <h3><a class="feature-title" href="/sumicross/">Sumicross</a></h3>
       <p class="tp-tagline">Calm 7×7 mini crosswords in sumi ink.</p>
-      <p>An untimed 7×7 crossword washed in Midnight Sumi ink and warm washi paper. Pick a clue with a plain rule, place 8 letter tiles, and play offline in 15 languages.</p>
+      <p>An untimed 7×7 crossword washed in Night Ensō ink and warm washi paper. Pick a clue with a plain rule, place 8 letter tiles, and play offline in 15 languages.</p>
       <span class="feature-meta"><span class="badge"><span class="dot" style="background: var(--primary)"></span>{% if sc_tf != "" %}<a href="{{ sc_tf }}">iOS beta on TestFlight</a>{% else %}Coming soon{% endif %}</span><span class="feature-more" aria-hidden="true">See the game →</span></span>
     </div>
-    <figure class="tp-phone feature-phone"><img src="/assets/sumicross/card.jpg" alt="Sumicross: the Home screen in Midnight Sumi with Sora perched beside Play Level 12" width="442" height="960" loading="lazy"></figure>
+    <figure class="tp-phone feature-phone"><img src="/assets/sumicross/card.jpg" alt="Sumicross: the Home screen in Night Enso with Sora perched on the dry-brush circle above Play Level 12" width="442" height="960" loading="lazy"></figure>
   </div>
+  {%- endunless %}
+  {%- unless site.exclude contains "browcard/index.html" %}
   {%- assign bc_tf = site.data.browcard.testflight | strip %}
   <div class="feature-game bc">
     <div class="feature-text">
@@ -94,4 +101,5 @@ css: [/assets/categrove.css, /assets/word-tray.css, /assets/couch-spy.css, /asse
     </div>
     <figure class="tp-phone feature-phone"><img src="/assets/browcard/card.jpg" alt="Browcard: Home screen in Gallery Slate with Forehead, Act and Reverse party modes" width="442" height="960" loading="lazy"></figure>
   </div>
+  {%- endunless %}
 </section>
