@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { publishedApps, publishedGames } from '../../data/projects';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Apps, privacy tools, and offline-first games made by Karello Studio."
+  activeNav="projects"
+>
+  <div class="wrap page-shell">
+    <div class="article-header">
+      <p class="thesis-kicker">Studio Directory</p>
+      <h1 class="page-title-serif">Projects</h1>
+      <p class="page-subtitle">
+        Independent games and tools built offline-first, keeping play and data close to your device.
+      </p>
+    </div>
+
+    {
+      publishedApps.length > 0 && (
+        <section style="margin-bottom: 36px;">
+          <div class="section-head">
+            <h2 class="section-title">Apps &amp; Tools</h2>
+            <span class="section-meta">{publishedApps.length}</span>
+          </div>
+          <div class="directory-grid">
+            {publishedApps.map((app) => (
+              <article class="directory-card">
+                {app.icon && <img class="directory-icon" src={app.icon} alt="" width="56" height="56" loading="lazy" />}
+                <div>
+                  <h3 class="project-name" style="font-size: 18px; margin-bottom: 4px;">
+                    <a href={app.externalUrl ?? `/${app.slug}/`}>{app.name}</a>
+                  </h3>
+                  <p class="project-tagline" style="margin-bottom: 8px;">{app.lede}</p>
+                  <div class="project-status">{app.statusLabel}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Games (Live &amp; Beta)</h2>
+        <span class="section-meta">{publishedGames.length} Titles</span>
+      </div>
+      <div class="directory-grid">
+        {publishedGames.map((game) => (
+          <article class="directory-card">
+            {game.icon && (
+              <a href={`/${game.slug}/`} aria-label={game.name}>
+                <img class="directory-icon" src={game.icon} alt="" width="56" height="56" loading="lazy" />
+              </a>
+            )}
+            <div>
+              <h3 class="project-name" style="font-size: 18px; margin-bottom: 4px;">
+                <a href={`/${game.slug}/`}>{game.name}</a>
+              </h3>
+              <p class="project-tagline" style="margin-bottom: 8px;">{game.tagline} {game.lede}</p>
+              <div class={`project-status${game.status === 'beta' ? ' is-beta' : ''}`}>
+                <a href={`/${game.slug}/`}>See {game.name} →</a>
+                {' · '}
+                {game.slug === 'three-pebbles' ? (
+                  <a href={game.storeLinks?.webDemo}>Play in browser</a>
+                ) : game.storeLinks?.testflight ? (
+                  <a href={game.storeLinks.testflight}>iOS Beta on TestFlight</a>
+                ) : (
+                  <span>{game.statusLabel}</span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

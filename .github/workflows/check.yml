@@ -1,0 +1,74 @@
+# Checks every pull request. A Dependabot npm update that is only minor/patch
+# then merges itself and starts the deploy. Run by hand, it only starts the
+# deploy, to prove that the workflow token can.
+name: Check site
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build the base commit to compare with
+        if: github.event.pull_request.user.login == 'dependabot[bot]'
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
+          cd "$RUNNER_TEMP/base"
+          npm ci
+          npm run build
+          echo "BASE_DIST=$RUNNER_TEMP/base/dist" >> "$GITHUB_ENV"
+      - run: npm run check -- dist $BASE_DIST
+
+  automerge:
+    needs: check
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Merge a minor or patch update
+        id: merge
+        if: github.event_name == 'pull_request'
+        run: |
+          wait_for_owner() { echo "::notice::Not merged: $1"; exit 0; }
+          files=$(gh api "repos/$GH_REPO/pulls/$PR/files" --paginate -q '.[].filename')
+          if grep -qvxE 'package(-lock)?\.json' <<<"$files"; then wait_for_owner "changes more than the npm files"; fi
+          commits=$(gh api "repos/$GH_REPO/pulls/$PR/commits")
+          jq -e --arg sha "$SHA" 'length == 1 and (.[0] | .sha == $sha and .author.login == "dependabot[bot]" and .commit.verification.verified)' \
+            <<<"$commits" >/dev/null || wait_for_owner "not a single signed Dependabot commit"
+          message=$(jq -r '.[0].commit.message' <<<"$commits")
+          names=$(grep -cE '^- dependency-name:' <<<"$message" || true)
+          safe=$(grep -cE '^ +update-type: version-update:semver-(minor|patch)\r?$' <<<"$message" || true)
+          [[ $names -gt 0 && $names -eq $safe ]] || wait_for_owner "a major or unknown update"
+          gh pr merge "$PR" --squash --match-head-commit "$SHA"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+      # A merge made with the workflow token starts no push workflow; a dispatch does.
+      - name: Deploy
+        if: github.event_name == 'workflow_dispatch' || steps.merge.outputs.merged == 'true'
+        run: gh workflow run pages.yml --ref main

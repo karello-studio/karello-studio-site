@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MILESTONES } from '../../data/milestones';
+
+const posts = await getCollection('journal', ({ data }) => data.published);
+
+type TimelineItem = {
+  date: string;
+  kind: 'note' | 'milestone';
+  topic: string;
+  title: string;
+  summary: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+const items: TimelineItem[] = [
+  ...posts.map((p) => ({
+    date: p.data.date.toISOString().slice(0, 10),
+    kind: 'note' as const,
+    topic: p.data.tags[0] ?? 'Engineering',
+    title: p.data.title,
+    summary: p.data.summary,
+    href: `/journal/${p.id}/`,
+    linkLabel: `Read engineering note (${p.data.readTime})`,
+  })),
+  ...MILESTONES.map((m) => ({
+    date: m.date,
+    kind: 'milestone' as const,
+    topic: m.topic,
+    title: m.title,
+    summary: m.summary,
+    href: m.href,
+    linkLabel: m.linkLabel,
+  })),
+].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout
+  title="Timeline"
+  description="Chronological build log of Karello Studio engineering notes and releases."
+  activeNav="timeline"
+>
+  <div class="wrap page-shell">
+    <div class="article-header">
+      <p class="thesis-kicker">Chronological Record</p>
+      <h1 class="page-title-serif">Studio Timeline</h1>
+      <p class="page-subtitle">
+        Public releases and engineering notes in reverse chronological order.
+      </p>
+    </div>
+
+    <ol class="timeline-list" style="max-width: 72ch;">
+      {items.map((item, i) => (
+        <li class={`timeline-entry${i === 0 ? ' is-lead' : ''}`}>
+          <span class="timeline-node" aria-hidden="true" />
+          <div class="entry-meta">
+            <time class="entry-date" datetime={item.date}>{item.date}</time>
+            <span class="entry-sep">/</span>
+            <span class="entry-topic">{item.topic}</span>
+          </div>
+          <h2 class="entry-title">
+            {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+          </h2>
+          <p class="entry-summary">{item.summary}</p>
+          {item.href && item.linkLabel && (
+            <div class="entry-foot">
+              <a class="entry-read-link" href={item.href}>{item.linkLabel}</a>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

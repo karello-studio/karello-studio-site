@@ -1,0 +1,170 @@
+---
+import '../styles/archival.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  shareImage?: string;
+  shareAlt?: string;
+  activeNav?: 'journal' | 'timeline' | 'projects' | 'none';
+  legalGame?: string;
+  noindex?: boolean;
+  isHome?: boolean;
+}
+
+const {
+  title = 'Karello Studio',
+  description = 'Independent software, games, and privacy tools built by one developer. Offline-first by default, keeping work on your device whenever a local device can do the job.',
+  shareImage = '/assets/three-pebbles-share.png',
+  shareAlt = 'Karello Studio: Independent software, games, and privacy tools.',
+  activeNav = 'none',
+  legalGame,
+  noindex = false,
+  isHome = false,
+} = Astro.props;
+
+const fullTitle = title === 'Karello Studio' ? 'Karello Studio' : `${title} · Karello Studio`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const shareImageUrl = new URL(shareImage, Astro.site).toString();
+const year = new Date().getFullYear();
+const isLegalPage =
+  Astro.url.pathname.endsWith('/privacy/') || Astro.url.pathname.endsWith('/terms/');
+
+const jsonLd = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebSite', name: 'Karello Studio', url: 'https://karellostudio.com/' },
+        {
+          '@type': 'Organization',
+          name: 'Karello Studio',
+          url: 'https://karellostudio.com/',
+          logo: 'https://karellostudio.com/assets/karello-logo.png',
+          email: 'support@karellostudio.com',
+          sameAs: ['https://www.youtube.com/@KarelloStudio'],
+        },
+      ],
+    })
+  : null;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Karello Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Karello Studio Engineering Journal" href="/rss.xml" />
+    <meta name="theme-color" content="#16181A" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('karello-theme');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#16181A' : '#F7F5F0');
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 96 96" aria-hidden="true">
+            <rect width="96" height="96" rx="20" fill="var(--ink)" />
+            <ellipse cx="48" cy="49" rx="33" ry="30" transform="rotate(-8 48 49)" fill="var(--bg)" />
+            <path d="M37 29V69M37 50L59 29M41 47L60 69" fill="none" stroke="var(--ink)" stroke-width="8.5" stroke-linejoin="round" />
+          </svg>
+          <span>Karello Studio</span>
+        </a>
+        <div class="header-right">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="/" aria-current={activeNav === 'journal' ? 'page' : undefined}>Journal</a>
+            <a href="/timeline/" aria-current={activeNav === 'timeline' ? 'page' : undefined}>Timeline</a>
+            <a href="/projects/" aria-current={activeNav === 'projects' ? 'page' : undefined}>Projects</a>
+            <a href="mailto:support@karellostudio.com">Contact</a>
+          </nav>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+            <span class="opt-dark">Dark</span>
+            <span class="opt-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© {year} Karello Studio</span>
+        <div class="footer-links">
+          <a href="mailto:support@karellostudio.com">support@karellostudio.com</a>
+          {
+            !isLegalPage && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/mojeeb-noutash" target="_blank" rel="noopener">
+                  Meet the Developer
+                </a>
+              </>
+            )
+          }
+          <span aria-hidden="true">·</span>
+          <a href="/press/">Press</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.youtube.com/@KarelloStudio">YouTube</a>
+          <span aria-hidden="true">·</span>
+          <a href="/rss.xml">RSS</a>
+          {
+            legalGame && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a href={`/${legalGame}/privacy/`}>Privacy</a>
+                <span aria-hidden="true">·</span>
+                <a href={`/${legalGame}/terms/`}>Terms</a>
+              </>
+            )
+          }
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', next === 'dark' ? '#16181A' : '#F7F5F0');
+          try {
+            localStorage.setItem('karello-theme', next);
+          } catch {}
+        });
+      })();
+    </script>
+  </body>
+</html>

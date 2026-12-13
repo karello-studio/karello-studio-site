@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('journal', ({ data }) => data.published)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title="Engineering Journal"
+  description="Technical notes from Karello Studio on offline multiplayer, local storage, word engines, and game architecture."
+  activeNav="journal"
+>
+  <div class="wrap page-shell">
+    <div class="article-header">
+      <p class="thesis-kicker">Engineering Journal</p>
+      <h1 class="page-title-serif">Architecture &amp; Build Notes</h1>
+      <p class="page-subtitle">
+        Notes on the systems behind Karello Studio apps and games: local networking, offline datasets, and device-first engineering.
+      </p>
+    </div>
+
+    {
+      posts.length > 0 ? (
+        <ol class="timeline-list" style="max-width: 72ch;">
+          {posts.map((post, i) => (
+            <li class={`timeline-entry${i === 0 ? ' is-lead' : ''}${i === posts.length - 1 ? ' is-origin' : ''}`}>
+              <span class="timeline-node" aria-hidden="true" />
+              <div class="entry-meta">
+                <time class="entry-date" datetime={formatDate(post.data.date)}>
+                  {formatDate(post.data.date)}
+                </time>
+                {post.data.tags.length > 0 && (
+                  <>
+                    <span class="entry-sep">/</span>
+                    <span class="entry-topic">{post.data.tags.join(' · ')}</span>
+                  </>
+                )}
+                {i === posts.length - 1 && (
+                  <span class="origin-badge">Where it all began</span>
+                )}
+              </div>
+              <h2 class="entry-title">
+                <a href={`/journal/${post.id}/`}>{post.data.title}</a>
+              </h2>
+              <p class="entry-summary">{post.data.summary}</p>
+              <div class="entry-foot">
+                <span>{post.data.readTime}</span>
+                <span aria-hidden="true">·</span>
+                <a class="entry-read-link" href={`/journal/${post.id}/`}>Read engineering note</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div class="journal-empty-box" style="max-width: 64ch;">
+          <p class="journal-empty-kicker">Journal Skeleton Ready</p>
+          <h2 class="journal-empty-title">No notes published yet</h2>
+          <p class="journal-empty-copy">
+            Real engineering notes are added one by one as topics are selected and verified against the codebases.
+          </p>
+          <a class="entry-read-link" href="/timeline/" style="font-family: var(--font-mono); font-size: 12px;">
+            See studio milestones →
+          </a>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

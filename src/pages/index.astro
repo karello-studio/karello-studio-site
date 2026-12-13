@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectsRail from '../components/ProjectsRail.astro';
+import { MILESTONES } from '../data/milestones';
+
+const posts = (await getCollection('journal', ({ data }) => data.published)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title="Karello Studio"
+  description="Independent software, games, and privacy tools built by one developer. Offline-first by default, keeping work on your device whenever a local device can do the job."
+  activeNav="journal"
+  isHome={true}
+>
+  <section class="thesis-band">
+    <div class="wrap">
+      <p class="thesis-kicker">Independent Software Monograph</p>
+      <p class="thesis-copy">
+        Karello Studio. Independent software, games, and privacy tools built by{' '}
+        <a
+          href="https://www.linkedin.com/in/mojeeb-noutash"
+          target="_blank"
+          rel="noopener"
+          style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"
+        >one developer</a>. Offline-first by default, keeping work on your device whenever a local device can do the job.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap main-grid">
+    <section aria-label="Engineering Journal and Build Timeline">
+      <div class="section-head">
+        <h1 class="section-title">Engineering Journal &amp; Build Timeline</h1>
+        <span class="section-meta">
+          {posts.length > 0 ? `${posts.length} ${posts.length === 1 ? 'Note' : 'Notes'} · 2025 to 2026` : '2025 to 2026'}
+          {posts.length > 1 && (
+            <>
+              {' · '}
+              <a class="origin-jump" href="#where-it-all-began">Start where it all began ↓</a>
+            </>
+          )}
+        </span>
+      </div>
+
+      {
+        posts.length > 0 ? (
+          <ol class="timeline-list">
+            {posts.map((post, i) => (
+              <li
+                id={i === posts.length - 1 ? 'where-it-all-began' : undefined}
+                class={`timeline-entry${i === 0 ? ' is-lead' : ''}${i === posts.length - 1 ? ' is-origin' : ''}`}
+              >
+                <span class="timeline-node" aria-hidden="true" />
+                <div class="entry-meta">
+                  <time class="entry-date" datetime={formatDate(post.data.date)}>
+                    {formatDate(post.data.date)}
+                  </time>
+                  {post.data.tags.length > 0 && (
+                    <>
+                      <span class="entry-sep">/</span>
+                      <span class="entry-topic">{post.data.tags.join(' · ')}</span>
+                    </>
+                  )}
+                  {i === posts.length - 1 && (
+                    <span class="origin-badge">Where it all began</span>
+                  )}
+                </div>
+                <h2 class="entry-title">
+                  <a href={`/journal/${post.id}/`}>{post.data.title}</a>
+                </h2>
+                <p class="entry-summary">{post.data.summary}</p>
+                <div class="entry-foot">
+                  <span>{post.data.readTime}</span>
+                  <span aria-hidden="true">·</span>
+                  <a class="entry-read-link" href={`/journal/${post.id}/`}>
+                    Read engineering note
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div style="margin-top: 18px; padding-left: 28px;">
+            <a class="entry-read-link" href="/timeline/" style="font-family: var(--font-mono); font-size: 11.5px;">
+              View full studio timeline (2025 to 2026) →
+            </a>
+          </div>
+        ) : (
+          <ol class="timeline-list">
+            {MILESTONES.map((m, i) => (
+              <li class={`timeline-entry${i === 0 ? ' is-lead' : ''}`}>
+                <span class="timeline-node" aria-hidden="true" />
+                <div class="entry-meta">
+                  <time class="entry-date" datetime={m.date}>{m.date}</time>
+                  <span class="entry-sep">/</span>
+                  <span class="entry-topic">{m.topic}</span>
+                </div>
+                <h2 class="entry-title">
+                  {m.href ? <a href={m.href}>{m.title}</a> : m.title}
+                </h2>
+                <p class="entry-summary">{m.summary}</p>
+                {m.href && m.linkLabel && (
+                  <div class="entry-foot">
+                    <a class="entry-read-link" href={m.href}>{m.linkLabel}</a>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </section>
+
+    <ProjectsRail />
+  </div>
+</BaseLayout>

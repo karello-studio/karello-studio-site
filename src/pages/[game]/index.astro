@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameShowcase from '../../components/GameShowcase.astro';
+import { PROJECTS } from '../../data/projects';
+
+export function getStaticPaths() {
+  return PROJECTS.filter((p) => p.published && p.category === 'game').map((project) => ({
+    params: { game: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={project.pageTitle}
+  description={project.metaDescription}
+  shareImage={project.shareImage}
+  shareAlt={project.shareAlt}
+  activeNav="projects"
+  legalGame={project.slug}
+>
+  <GameShowcase project={project} />
+</BaseLayout>

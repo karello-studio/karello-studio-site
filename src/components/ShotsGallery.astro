@@ -1,0 +1,124 @@
+---
+import type { ShotItem } from '../data/shots';
+
+interface Props {
+  dir: string;
+  phone: ShotItem[];
+  tablet?: ShotItem[];
+  tabletDims?: { width: number; height: number };
+}
+
+const { dir, phone, tablet = [], tabletDims = { width: 1400, height: 1050 } } = Astro.props;
+const allShots = [...phone, ...tablet];
+---
+
+<div class="shots-gallery" data-view="phone">
+  {
+    tablet.length > 0 && (
+      <div class="seg-control" role="radiogroup" aria-label="Device">
+        <input type="radio" name="device" id="seg-phone" checked />
+        <label for="seg-phone">Phone</label>
+        <input type="radio" name="device" id="seg-tablet" />
+        <label for="seg-tablet">Tablet</label>
+      </div>
+    )
+  }
+
+  <div class="shots-grid phone">
+    {phone.map((s, idx) => (
+      <figure class="shot-card">
+        <button type="button" class="shot-open" data-i={idx} aria-label={`View larger: ${s.caption}`}>
+          <div class="shot-bezel">
+            <img src={`${dir}${s.file}`} alt={s.alt ?? s.caption} width="440" height="956" loading="lazy" />
+          </div>
+        </button>
+        <figcaption class="shot-caption">{s.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  {
+    tablet.length > 0 && (
+      <div class="shots-grid tablet">
+        {tablet.map((s, idx) => (
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-open"
+              data-i={phone.length + idx}
+              aria-label={`View larger: ${s.caption}`}
+            >
+              <div class="shot-bezel">
+                <img
+                  src={`${dir}${s.file}`}
+                  alt={s.alt ?? s.caption}
+                  width={tabletDims.width}
+                  height={tabletDims.height}
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="shot-caption">{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+
+  <dialog class="viewer" aria-label="Screenshots">
+    <div class="viewer-track">
+      {allShots.map((s) => (
+        <figure>
+          <img src={`${dir}${s.file}`} alt={s.alt ?? s.caption} loading="lazy" />
+          <figcaption>{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="viewer-controls">
+      <div>
+        <button type="button" class="viewer-btn viewer-prev" aria-label="Previous">← Prev</button>
+        <button type="button" class="viewer-btn viewer-next" aria-label="Next">Next →</button>
+      </div>
+      <button type="button" class="viewer-btn viewer-close" aria-label="Close">Close (Esc)</button>
+    </div>
+  </dialog>
+</div>
+
+<script is:inline>
+  (() => {
+    const gallery = document.querySelector('.shots-gallery');
+    if (!gallery) return;
+    const phoneRadio = gallery.querySelector('#seg-phone');
+    const tabletRadio = gallery.querySelector('#seg-tablet');
+    if (phoneRadio && tabletRadio) {
+      phoneRadio.addEventListener('change', () => {
+        if (phoneRadio.checked) gallery.setAttribute('data-view', 'phone');
+      });
+      tabletRadio.addEventListener('change', () => {
+        if (tabletRadio.checked) gallery.setAttribute('data-view', 'tablet');
+      });
+    }
+
+    const dlg = gallery.querySelector('.viewer');
+    const track = dlg?.querySelector('.viewer-track');
+    if (!dlg || !track) return;
+    const go = (d) => track.scrollBy({ left: d * track.clientWidth, behavior: 'smooth' });
+    gallery.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target.closest('.shot-open') : null;
+      if (!target) return;
+      const idx = Number(target.getAttribute('data-i') ?? '0');
+      dlg.showModal();
+      track.scrollTo({ left: idx * track.clientWidth });
+    });
+    dlg.querySelector('.viewer-prev')?.addEventListener('click', () => go(-1));
+    dlg.querySelector('.viewer-next')?.addEventListener('click', () => go(1));
+    dlg.querySelector('.viewer-close')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+  })();
+</script>

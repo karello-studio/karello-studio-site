@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karellostudio.com/sitemap-index.xml

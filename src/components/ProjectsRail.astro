@@ -1,0 +1,73 @@
+---
+import { publishedApps, publishedGames } from '../data/projects';
+---
+
+<aside class="projects-rail" aria-label="Studio projects">
+  {
+    publishedApps.length > 0 && (
+      <div class="rail-block">
+        <div class="section-head">
+          <h2 class="section-title">Apps &amp; Tools</h2>
+          <span class="section-meta">{publishedApps.length} {publishedApps.length === 1 ? 'App' : 'Apps'}</span>
+        </div>
+        <ul class="project-list">
+          {publishedApps.map((app) => (
+            <li class="project-item">
+              <div class="project-row">
+                {app.icon && <img class="project-icon" src={app.icon} alt="" width="36" height="36" loading="lazy" />}
+                <div class="project-body">
+                  <p class="project-name">
+                    <a href={app.externalUrl ?? `/${app.slug}/`}>{app.name}</a>
+                  </p>
+                  <p class="project-tagline">{app.railSummary}</p>
+                  <div class="project-status">{app.statusLabel}</div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="rail-block">
+    <div class="section-head">
+      <h2 class="section-title">Games (Live &amp; Beta)</h2>
+      <span class="section-meta">{publishedGames.length} Titles</span>
+    </div>
+    <ul class="project-list">
+      {publishedGames.map((game) => (
+        <li class="project-item">
+          <div class="project-row">
+            {game.icon && (
+              <a href={`/${game.slug}/`} aria-label={game.name}>
+                <img class="project-icon" src={game.icon} alt="" width="36" height="36" loading="lazy" />
+              </a>
+            )}
+            <div class="project-body">
+              <p class="project-name">
+                <a href={`/${game.slug}/`}>{game.name}</a>
+              </p>
+              <p class="project-tagline">{game.railSummary}</p>
+              <div class={`project-status${game.status === 'beta' ? ' is-beta' : ''}`}>
+                {game.slug === 'three-pebbles' ? (
+                  <>
+                    <a href={game.storeLinks?.appStore}>App Store</a>
+                    {' · '}
+                    <a href={game.storeLinks?.googlePlay}>Google Play</a>
+                    {' · '}
+                    <a href={game.storeLinks?.webDemo}>Play in browser</a>
+                  </>
+                ) : game.storeLinks?.testflight ? (
+                  <a href={game.storeLinks.testflight}>{game.statusLabel}</a>
+                ) : (
+                  <span>{game.statusLabel}</span>
+                )}
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>

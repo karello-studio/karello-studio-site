@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The requested page could not be found on Karello Studio." noindex={true}>
+  <div class="wrap page-shell">
+    <div class="journal-empty-box" style="max-width: 56ch;">
+      <p class="journal-empty-kicker">404 · Not Found</p>
+      <h1 class="page-title-serif" style="font-size: 26px;">This page does not exist</h1>
+      <p class="journal-empty-copy">
+        The link may have moved or the URL may be typed differently. You can return to the journal or browse live projects.
+      </p>
+      <div class="secondary-row">
+        <a class="browser-link" href="/">← Back to Journal</a>
+        <a class="browser-link" href="/projects/">Browse Projects</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
