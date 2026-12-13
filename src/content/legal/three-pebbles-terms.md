@@ -8,23 +8,23 @@ noindex: false
 
 # Terms of Use for Three Pebbles
 
-**Last Updated:** November 7, 2026
+**Last Updated:** December 13, 2026
 
 These terms apply to the **Three Pebbles** app (the "App") from **Karello Studio** ("we", "us"). By using the App, you agree to them.
 
 ## Using the App
 
-The App and its content belong to us. We give you a personal, non-transferable licence to use it for your own non-commercial use. You may not copy, modify, reverse-engineer, resell or redistribute it, except where the law allows.
+The App and its content belong to us. We give you a personal, non-transferable licence to use it for your own non-commercial use. You may not copy, modify, reverse-engineer, resell or redistribute it, except where the law allows. Some parts, such as sounds, fonts and icons, come from others under their own licences.
 
 If you downloaded the App from the App Store, Apple's [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies, and it wins if the two conflict.
 
-## Purchases and ads
+## Purchases, ads and achievements
 
-The App Store and Google Play handle purchases and refunds under their own terms. Refunded purchases may be removed, and you can use **Restore Purchases** to get a purchase back on the same store account. Ad rewards have no cash value.
+The App Store and Google Play handle purchases and refunds under their own terms. Refunded purchases may be removed, and you can use **Restore Purchases** to get a purchase back on the same store account. Ad rewards have no cash value. Game Center and Google Play Games are run by Apple and Google under their own terms.
 
 ## Nearby play
 
-Please only play with people you trust. Nearby players can see your display name.
+Please only play with people you trust. If you host a game, people nearby can see your display name.
 
 ## Changes
 
